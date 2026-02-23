@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAP IT - Supply, Amplify, Promote Interactive Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F4E5B0;
+  --gold-dark: #B8941F;
+  --silver: #C0C0C0;
+  --silver-light: #E0E0E6;
+  --silver-dark: #A8A8AE;
+  --bronze: #CD7F32;
+  --bronze-light: #E89955;
+  --bronze-dark: #9D5F22;
+  --bg-dark: #1a1a1a;
+  --bg-mid: #2a2a2a;
+  --white: #F5F5F7;
+  --grey: #8A8A90;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ═══ HEADER ═══ */
+header {
+  background: linear-gradient(180deg, rgba(26,26,26,0.95), rgba(18,18,24,0.9));
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--gold);
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 20px rgba(212,175,55,0.3);
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-family: 'Cinzel', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: goldFlow 4s linear infinite;
+  text-shadow: 0 0 30px rgba(212,175,55,0.5);
+}
+
+@keyframes goldFlow { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+.subtitle {
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-top: 0.5rem;
+}
+
+.tagline {
+  font-size: 0.85rem;
+  color: var(--grey);
+  margin-top: 0.8rem;
+  line-height: 1.6;
+}
+
+/* ═══ CONTAINER ═══ */
+.container {
+  display: flex;
+  min-height: calc(100vh - 180px);
+}
+
+/* ═══ LEFT SIDEBAR (GOLD) ═══ */
+.sidebar {
+  width: 320px;
+  background: linear-gradient(180deg, rgba(26,26,34,0.9), rgba(18,18,24,0.85));
+  border-right: 2px solid rgba(212,175,55,0.3);
+  overflow-y: auto;
+  padding: 1.5rem 0;
+}
+
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.3); border-radius: 3px; }
+
+.sidebar-title {
+  font-family: 'Cinzel', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  padding: 0 1.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 2px;
+}
+
+.brand-item {
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-left: 4px solid transparent;
+  margin-bottom: 0.3rem;
+}
+
+.brand-item:hover {
+  background: rgba(212,175,55,0.1);
+  border-left-color: var(--gold);
+}
+
+.brand-item.active {
+  background: linear-gradient(90deg, rgba(212,175,55,0.2), transparent);
+  border-left-color: var(--gold-light);
+}
+
+.brand-rank {
+  font-family: 'Cinzel', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.brand-status {
+  font-size: 0.75rem;
+  color: var(--grey);
+}
+
+.brand-status.critical {
+  color: #ff6b6b;
+}
+
+/* ═══ MAIN STAGE (CENTER) ═══ */
+.main-stage {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.main-stage::-webkit-scrollbar { width: 6px; }
+.main-stage::-webkit-scrollbar-track { background: transparent; }
+.main-stage::-webkit-scrollbar-thumb { background: rgba(192,192,192,0.3); border-radius: 3px; }
+
+.stage-header {
+  font-family: 'Cinzel', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 2px solid rgba(212,175,55,0.3);
+}
+
+.brand-overview {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(192,192,192,0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.overview-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--silver);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.overview-text {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: rgba(245,245,247,0.8);
+}
+
+/* ═══ SAP IT SECTIONS ═══ */
+.sapit-section {
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.section-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.section-icon.gold {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--bg-dark);
+  box-shadow: 0 4px 12px rgba(212,175,55,0.4);
+}
+
+.section-icon.silver {
+  background: linear-gradient(135deg, var(--silver-dark), var(--silver));
+  color: var(--bg-dark);
+  box-shadow: 0 4px 12px rgba(192,192,192,0.4);
+}
+
+.section-icon.bronze {
+  background: linear-gradient(135deg, var(--bronze-dark), var(--bronze));
+  color: var(--bg-dark);
+  box-shadow: 0 4px 12px rgba(205,127,50,0.4);
+}
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.section-title.gold { color: var(--gold-light); }
+.section-title.silver { color: var(--silver-light); }
+.section-title.bronze { color: var(--bronze-light); }
+
+.recommendation-card {
+  background: rgba(255,255,255,0.03);
+  border-left: 4px solid;
+  border-radius: 8px;
+  padding: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.recommendation-card.gold { border-left-color: var(--gold); }
+.recommendation-card.silver { border-left-color: var(--silver); }
+.recommendation-card.bronze { border-left-color: var(--bronze); }
+
+.rec-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+
+.rec-description {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(245,245,247,0.7);
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  background: linear-gradient(180deg, rgba(18,18,24,0.95), rgba(10,10,15,0.98));
+  border-top: 2px solid var(--gold);
+  padding: 1.5rem 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--grey);
+}
+
+footer strong {
+  color: var(--gold);
+}
+
+footer a {
+  color: var(--silver);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  color: var(--gold-light);
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 1024px) {
+  .container { flex-direction: column; }
+  .sidebar { width: 100%; max-height: 300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-section">
+    <h1>◆ SAP IT ◆</h1>
+    <div class="subtitle">Supply · Amplify · Promote</div>
+    <div class="tagline">Interactive Tool for Business Turnaround Strategies</div>
+  </div>
+</header>
+
+<!-- CONTAINER -->
+<div class="container">
+  
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-title">🔻 TOP 20 STRUGGLING BRANDS</div>
+    
+    <div class="brand-item active" onclick="loadBrand(0, this)">
+      <div class="brand-rank">#1</div>
+      <div class="brand-name">Kering (Gucci, Balenciaga)</div>
+      <div class="brand-status critical">📉 -13% Revenue | 200+ Store Closures</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(1, this)">
+      <div class="brand-rank">#2</div>
+      <div class="brand-name">Target</div>
+      <div class="brand-status critical">📉 Discretionary Spending Collapse</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(2, this)">
+      <div class="brand-rank">#3</div>
+      <div class="brand-name">Saks Global</div>
+      <div class="brand-status critical">⚠️ Chapter 11 Bankruptcy</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(3, this)">
+      <div class="brand-rank">#4</div>
+      <div class="brand-name">Foot Locker</div>
+      <div class="brand-status critical">📉 Mall Traffic Decline, Net Losses</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(4, this)">
+      <div class="brand-rank">#5</div>
+      <div class="brand-name">Walgreens</div>
+      <div class="brand-status critical">📉 Closing 1,200 Stores</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(5, this)">
+      <div class="brand-rank">#6</div>
+      <div class="brand-name">GameStop</div>
+      <div class="brand-status critical">📉 Physical Game Sales Dying</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(6, this)">
+      <div class="brand-rank">#7</div>
+      <div class="brand-name">J.Crew</div>
+      <div class="brand-status critical">💸 $1.7B Debt | -8.2% Comp Sales</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(7, this)">
+      <div class="brand-rank">#8</div>
+      <div class="brand-name">Torrid</div>
+      <div class="brand-status critical">📉 -10.8% Sales | Store Closures</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(8, this)">
+      <div class="brand-rank">#9</div>
+      <div class="brand-name">QVC Group</div>
+      <div class="brand-status critical">📺 TV Shopping Model Obsolete</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(9, this)">
+      <div class="brand-rank">#10</div>
+      <div class="brand-name">Claire's</div>
+      <div class="brand-status critical">🏬 Mall Closures | Safety Issues</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(10, this)">
+      <div class="brand-rank">#11</div>
+      <div class="brand-name">Volkswagen</div>
+      <div class="brand-status critical">🚗 EV Strategy Failures | China Losses</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(11, this)">
+      <div class="brand-rank">#12</div>
+      <div class="brand-name">Porsche</div>
+      <div class="brand-status critical">📉 -10% Sales in China</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(12, this)">
+      <div class="brand-rank">#13</div>
+      <div class="brand-name">Outback Steakhouse</div>
+      <div class="brand-status critical">🍽️ Menu Cuts | Price Increases</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(13, this)">
+      <div class="brand-rank">#14</div>
+      <div class="brand-name">Red Robin</div>
+      <div class="brand-status critical">💸 $13.2M Net Loss | Traffic Down</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(14, this)">
+      <div class="brand-rank">#15</div>
+      <div class="brand-name">IHOP</div>
+      <div class="brand-status critical">📉 Dropping Sales | Marketing Fails</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(15, this)">
+      <div class="brand-rank">#16</div>
+      <div class="brand-name">Spirit Airlines</div>
+      <div class="brand-status critical">✈️ $246M Loss | Bankruptcy</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(16, this)">
+      <div class="brand-rank">#17</div>
+      <div class="brand-name">iRobot (Roomba)</div>
+      <div class="brand-status critical">⚠️ Chapter 11 | Competition</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(17, this)">
+      <div class="brand-rank">#18</div>
+      <div class="brand-name">Regal Cinemas</div>
+      <div class="brand-status critical">🎬 -65% Admission | Closures</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(18, this)">
+      <div class="brand-rank">#19</div>
+      <div class="brand-name">REI</div>
+      <div class="brand-status critical">📉 Closing Experiences | Layoffs</div>
+    </div>
+    
+    <div class="brand-item" onclick="loadBrand(19, this)">
+      <div class="brand-rank">#20</div>
+      <div class="brand-name">Party City</div>
+      <div class="brand-status critical">🎈 Closing All 850 Stores</div>
+    </div>
+  </div>
+  
+  <!-- MAIN STAGE -->
+  <div class="main-stage" id="mainStage">
+    <!-- Content loaded by JavaScript -->
+  </div>
+  
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin:0 0 0.5rem 0;"><strong>Ren Rivera</strong> · 📱 <a href="tel:+639649927262">+63 964 992 7262</a> · 🌐 <a href="https://www.patreon.com/c/Myredgarnet" target="_blank">Support on Patreon</a></p>
+  <p style="margin:0;">© 2026 SAP IT - Supply, Amplify, Promote Interactive Tool · Business Turnaround Strategies</p>
+</footer>
+
+<script>
+const brands = [
+  {
+    name: 'Kering (Gucci, Balenciaga)',
+    industry: 'Luxury Fashion',
+    crisis: 'Revenue down 13% YoY. Gucci sales collapsed 22%. Closing 200+ stores globally. Lost relevance with younger consumers. Tariff pressures and cautious luxury spending.',
+    supply: [
+      { title: 'Direct-to-Consumer Exclusive Drops', desc: 'Skip retailers. Launch limited-edition collections sold ONLY on brand website and flagship stores. Create scarcity, urgency. Example: Monthly capsule drops with influencer collabs.' },
+      { title: 'Resale Authentication Program', desc: 'Partner with resale platforms (Vestiaire, The RealReal). Authenticate second-hand Gucci/Balenciaga. Earn commission on resales. Tap into circular economy trend.' },
+      { title: 'Affordable Sub-Brands', desc: 'Launch accessible tier ($200-500 price point) targeting Gen Z. Think "Gucci Studio" or "Balenciaga Street". Maintain design DNA but reduce material costs.' },
+      { title: 'Pop-Up Rental Boutiques', desc: 'Rent luxury bags/accessories for events (weddings, galas). Subscription model ($99/month unlimited swaps). Drives trial, builds database of potential buyers.' }
+    ],
+    amplify: [
+      { title: 'AI Virtual Try-On', desc: 'Deploy AR filters on Instagram/TikTok. Users "try on" bags, shoes, sunglasses virtually. Gamify with "Share your look" contests. Collect user-generated content.' },
+      { title: 'AI Trend Forecasting', desc: 'Use AI to analyze social media, search data, runway shows. Predict next season trends BEFORE competitors. Design faster, reduce overstock.' },
+      { title: 'Chatbot Personal Stylists', desc: 'AI-powered style quiz on website. Recommends products based on taste, budget, occasion. Increases conversion, reduces returns.' },
+      { title: 'Predictive Inventory AI', desc: 'ML models forecast demand per store location. Auto-restock bestsellers, clearance slow movers. Reduce waste, maximize sales per square foot.' }
+    ],
+    promote: [
+      { title: 'Micro-Influencer Army', desc: 'Stop paying $1M to mega-celebrities. Partner with 1000 micro-influencers (10K-100K followers). Authentic content, niche audiences, better ROI.' },
+      { title: 'TikTok Creative Studio', desc: 'Hire 5-10 Gen Z content creators in-house. Daily TikTok/Reels showing behind-the-scenes, styling tips, "day in the life". Make luxury relatable.' },
+      { title: 'User-Generated Campaign', desc: 'Monthly contest: "Style Your Gucci". Best posts win products. Repost winners. Free marketing, authentic testimonials, community building.' },
+      { title: 'Gaming & Metaverse Collabs', desc: 'Partner with Fortnite, Roblox for virtual fashion. Digital Gucci skins = brand exposure to Gen Z. Create NFT collections for Web3 audience.' }
+    ]
+  },
+  {
+    name: 'Target',
+    industry: 'Big Box Retail',
+    crisis: 'Discretionary spending collapse. Middle-income shoppers cutting back on home decor, apparel. Foot traffic growth only 0.7%. Losing to Walmart\'s value positioning.',
+    supply: [
+      { title: 'Private Label Expansion', desc: 'Launch more affordable Target-brand essentials. Lower prices than national brands. Higher margins. Example: "Good & Gather" style for clothing, home goods.' },
+      { title: 'Flash Sales via App', desc: 'Daily surprise deals on overstocked items. Push notifications to app users. "Today only: 50% off XYZ". Clears inventory, drives urgency.' },
+      { title: 'Local Vendor Partnerships', desc: 'Partner with local artisans, food producers per region. Shelf space for unique products. Differentiates from Walmart, supports community.' },
+      { title: 'Same-Day Delivery Subscription', desc: '$99/year unlimited same-day delivery. Compete with Amazon Prime. Lock in customers, increase order frequency.' }
+    ],
+    amplify: [
+      { title: 'AI Price Optimization', desc: 'Dynamic pricing based on demand, competition, inventory levels. Maximize revenue per item. Example: Lower prices on slow movers, premium on hot items.' },
+      { title: 'Personalized Coupons', desc: 'AI analyzes purchase history. Sends targeted discounts via app. "You bought diapers → 20% off baby wipes." Increases basket size.' },
+      { title: 'Smart Inventory Prediction', desc: 'AI forecasts which products will sell in each store based on local demographics. Reduces overstock, out-of-stock scenarios.' },
+      { title: 'Checkout-Free Technology', desc: 'Install Amazon Go-style "Just Walk Out" tech in select stores. Scan app, grab items, leave. AI tracks purchases. Reduces wait times, theft.' }
+    ],
+    promote: [
+      { title: 'Mom Influencer Network', desc: 'Partner with 500 mom bloggers/vloggers. Authentic reviews, haul videos, budget tips. "Target run" content goes viral.' },
+      { title: 'TikTok Treasure Hunt', desc: 'Hide QR codes in stores. Scan for instant discounts. Content creators make "find the Target code" videos. Gamification drives traffic.' },
+      { title: 'Student Ambassador Program', desc: 'Recruit college students as campus reps. Host Target-sponsored events, giveaways. Word-of-mouth to Gen Z audience.' },
+      { title: 'Reality Show "Design on a Dime"', desc: 'YouTube series: influencers redesign rooms with only Target products, $500 budget. Product placement, DIY inspiration, viral potential.' }
+    ]
+  },
+  {
+    name: 'Saks Global',
+    industry: 'Luxury Department Store',
+    crisis: 'Chapter 11 bankruptcy. High debt, declining mall traffic. Can\'t compete with luxury brands\' direct retail. E-commerce growth not enough.',
+    supply: [
+      { title: 'Luxury Outlet Online', desc: 'Launch Saks OFF FIFTH exclusively online. Past-season designer goods at 40-70% off. No physical overhead, global reach.' },
+      { title: 'Personal Shopper Service', desc: 'Virtual stylists via video call. Ship curated boxes to try at home. Keep what you like, return rest. High-touch, personalized experience.' },
+      { title: 'Designer Rental Program', desc: 'Rent the Runway model for Saks. Monthly subscription for luxury dresses, handbags. Target weddings, special events market.' },
+      { title: 'Brand Partnership Exclusives', desc: 'Negotiate exclusive colorways, limited editions with designers. "Only at Saks". Drives traffic, differentiates from competitors.' }
+    ],
+    amplify: [
+      { title: 'AI Styling Algorithm', desc: 'Upload photo of your wardrobe. AI suggests Saks items that match. "Complete your look" recommendations. Increases cross-selling.' },
+      { title: 'Virtual Fashion Shows', desc: 'Stream live designer runway shows on Saks.com. Shoppable livestreams - click item on model to buy instantly. Immersive e-commerce.' },
+      { title: 'Smart Size Recommendations', desc: 'AI learns from returns data. Suggests correct size per brand. "You\'re usually a Medium in Brand X but Large in Brand Y." Reduces returns.' },
+      { title: 'Chatbot Concierge', desc: '24/7 AI assistant answers product questions, tracks orders, handles returns. Frees human staff for high-value customer service.' }
+    ],
+    promote: [
+      { title: 'Luxury Lifestyle Influencers', desc: 'Partner with 50 high-net-worth lifestyle creators. Exclusive first looks at collections, private shopping events. Aspirational content.' },
+      { title: 'Instagram Shopping Integration', desc: 'Every product on Instagram posts is shoppable. Tag items directly. Seamless purchase flow. Reduce friction from discovery to checkout.' },
+      { title: 'Celebrity Capsule Collections', desc: 'Collab with A-list celebrities on limited collections. Beyoncé, Rihanna, Timothée Chalamet. Generates headlines, drives traffic.' },
+      { title: 'Private Shopping Events', desc: 'Invite top spenders to exclusive after-hours shopping nights. Live music, champagne, personal stylists. Create FOMO, VIP feeling.' }
+    ]
+  },
+  {
+    name: 'Foot Locker',
+    industry: 'Athletic Footwear Retail',
+    crisis: 'Mall traffic decline. Nike, Adidas going DTC. Lost exclusive access to hyped sneakers. Net losses mounting. Stock down 70%.',
+    supply: [
+      { title: 'Sneaker Resale Marketplace', desc: 'Launch authenticated resale platform. Compete with StockX, GOAT. Take 10% commission. Tap into $2B secondary market.' },
+      { title: 'Custom Sneaker Studio', desc: 'In-store customization stations. Choose colors, materials, add personal text. "Design Your Own" experience. Premium pricing.' },
+      { title: 'Athleisure Apparel Expansion', desc: 'Less focus on shoes, more on streetwear, hoodies, joggers. Higher margins than footwear. Target lifestyle, not just sports.' },
+      { title: 'Subscription Sneaker Club', desc: '$29/month membership. Early access to new releases, exclusive discounts, free shipping. Lock in repeat customers.' }
+    ],
+    amplify: [
+      { title: 'AI Drop Predictor', desc: 'ML predicts which sneakers will sell out. Auto-alerts members. "Jordan 1 Bred dropping Friday - set reminder now." Drives hype.' },
+      { title: 'Virtual Sneaker Try-On', desc: 'AR app shows how shoes look on YOUR feet in real-time. Point camera at feet, see shoe. Reduces guesswork, increases confidence.' },
+      { title: 'Sneakerhead Social App', desc: 'Build community platform. Users share collections, trade, discuss drops. Foot Locker as hub of sneaker culture.' },
+      { title: 'Dynamic Pricing for Hype Shoes', desc: 'AI adjusts prices based on demand. Limited Jordans? Price up. Slow-selling New Balance? Discount. Maximize profit per unit.' }
+    ],
+    promote: [
+      { title: 'Sneaker YouTuber Partnerships', desc: 'Sponsor top sneaker review channels (Seth Fowler, Brad Hall). Unboxings, reviews, giveaways. Reach 5M+ sneakerheads.' },
+      { title: 'TikTok Sneaker Challenges', desc: 'Weekly challenges: "Show your grails", "Sneaker rotation". Best videos win free shoes. User-generated content goldmine.' },
+      { title: 'Local Sneaker Events', desc: 'Host sneaker conventions, swap meets in stores. Tables for resellers, meet-and-greets with athletes. Drive foot traffic.' },
+      { title: 'Athlete Micro-Documentaries', desc: 'YouTube series following college/Olympic athletes. "Road to the Pros". Sponsored by Foot Locker. Emotional storytelling, brand association.' }
+    ]
+  },
+  {
+    name: 'Walgreens',
+    industry: 'Pharmacy Retail',
+    crisis: 'Closing 1,200 stores. Pharmacy margins squeezed. Can\'t compete with CVS, Walmart. Front-of-store sales declining. $3B debt.',
+    supply: [
+      { title: 'Telehealth Clinics In-Store', desc: 'Convert space to mini-clinics. Video calls with doctors, nurse practitioners. Prescriptions filled on-site immediately. One-stop healthcare.' },
+      { title: 'Beauty & Wellness Focus', desc: 'Expand premium skincare, supplements, wellness products. Target health-conscious consumers. Higher margins than candy/snacks.' },
+      { title: 'Prescription Delivery Service', desc: 'Free same-day delivery for prescriptions. Elderly, busy professionals love convenience. Compete with Amazon Pharmacy.' },
+      { title: 'Pharmacy Benefit Manager (PBM)', desc: 'Negotiate directly with insurers, drug manufacturers. Cut middlemen. Lower drug costs, improve margins.' }
+    ],
+    amplify: [
+      { title: 'AI Medication Adherence', desc: 'App reminds patients to take meds. Tracks refills, suggests auto-delivery. Improves health outcomes, increases pharmacy revenue.' },
+      { title: 'Health Data Platform', desc: 'Aggregate patient data (with consent). AI predicts health needs. "Time for flu shot", "Due for cholesterol check". Proactive care.' },
+      { title: 'Smart Inventory Management', desc: 'AI forecasts demand per store. Auto-orders fast-moving items, reduces overstock. Optimizes shelf space allocation.' },
+      { title: 'Virtual Pharmacist Consultations', desc: '24/7 chatbot answers drug questions. Complex issues escalated to human pharmacist via video. Reduces wait times, improves service.' }
+    ],
+    promote: [
+      { title: 'Health Influencer Partnerships', desc: 'Partner with fitness, wellness creators. "My Walgreens wellness routine" videos. Vitamins, skincare, healthy snacks.' },
+      { title: 'Senior Citizen Loyalty Program', desc: 'Free monthly health screenings, discounts on OTC meds. Target elderly (highest pharma spend). Build community.' },
+      { title: 'TikTok Health Tips', desc: 'Daily 30-second health tips. "Did you know?" facts, medication reminders, wellness hacks. Position as trusted health resource.' },
+      { title: 'Local Health Fairs', desc: 'Partner with hospitals for community health events. Free blood pressure checks, flu shots, health education. Brand as community health partner.' }
+    ]
+  },
+  {
+    name: 'GameStop',
+    industry: 'Video Game Retail',
+    crisis: 'Physical game sales dying. Digital downloads dominate. Revenue down 4.5%. Hardware sales -12%, software -27%. Meme stock fame faded.',
+    supply: [
+      { title: 'Retro Gaming Hub', desc: 'Transform stores into retro game arcades. Sell classic consoles (NES, SNES, Sega). Trade-ins for vintage games. Tap nostalgia market.' },
+      { title: 'PC Gaming Gear Expansion', desc: 'Stock high-end gaming PCs, monitors, keyboards, chairs. Become THE destination for PC gamers. Higher margins than game sales.' },
+      { title: 'Collectibles & Merch Focus', desc: 'Shift from games to Funko Pops, gaming apparel, anime figures. Better margins, less competition from digital.' },
+      { title: 'Gaming Cafe/LAN Centers', desc: 'Convert back of stores to gaming lounges. Hourly PC/console rentals. Snacks, drinks sold. Social gaming experience drives traffic.' }
+    ],
+    amplify: [
+      { title: 'AI Game Recommender', desc: 'Quiz on website/app: "What game fits your mood?". Suggests based on preferences. Increases discovery of niche titles.' },
+      { title: 'Tournament Streaming Platform', desc: 'Host local esports tournaments. Live stream on Twitch/YouTube. Sponsored by gaming brands. Drive foot traffic, online viewership.' },
+      { title: 'Trade-In Price Optimization', desc: 'AI determines fair trade-in value based on demand, condition, market rates. Automated pricing, faster transactions.' },
+      { title: 'Virtual Reality Demos', desc: 'In-store VR stations. Try before you buy. Demo new games, headsets. Experience-based retail attracts customers.' }
+    ],
+    promote: [
+      { title: 'Twitch Streamer Partnerships', desc: 'Sponsor 100 gaming streamers. "GameStop Partner" badges. Exclusive discount codes for viewers. Tap into gaming audience.' },
+      { title: 'Gaming TikTok Series', desc: 'Weekly "This Week in Gaming" videos. New releases, tips, Easter eggs. Hire charismatic host. Build community.' },
+      { title: 'Midnight Launch Events', desc: 'Revive midnight releases for major games. Cosplay contests, giveaways, meet-and-greets. Make it an experience, not just transaction.' },
+      { title: 'YouTube Gaming Channel', desc: 'Daily uploads: game reviews, walkthroughs, industry news. Build owned media audience. Monetize via ads, sponsorships.' }
+    ]
+  },
+  {
+    name: 'J.Crew',
+    industry: 'Apparel Retail',
+    crisis: '$1.7B debt. Comp sales down 8.2%. Lost brand identity trying to go upmarket. Failed to capture Gen Z. Closing stores.',
+    supply: [
+      { title: 'Capsule Wardrobe Collections', desc: 'Launch "15 Pieces, 50 Outfits" collections. Curated basics that mix-and-match. Simplifies shopping, reduces decision fatigue.' },
+      { title: 'Made-to-Order Tailoring', desc: 'Online custom fit service. Measure at home, order exact size. Reduces returns, premium pricing. "Your perfect fit" positioning.' },
+      { title: 'Sustainable Line Expansion', desc: 'Organic cotton, recycled materials. "J.Crew Earth" sub-brand. Tap eco-conscious millennials/Gen Z. Higher margins on sustainability premium.' },
+      { title: 'Outlet Store Optimization', desc: 'Don\'t just dump overstock. Design exclusive outlet collections at lower price points. Protect main brand, serve budget shoppers.' }
+    ],
+    amplify: [
+      { title: 'AI Style Quiz', desc: 'Answer 10 questions about style preferences, lifestyle, body type. AI curates personalized shop page. "Your J.Crew, customized."' },
+      { title: 'Virtual Fitting Room', desc: 'Upload body measurements once. See how items fit YOUR body type. Size chart shows "This will be loose/tight on you." Reduces returns 30%.' },
+      { title: 'Smart Reorder System', desc: 'AI tracks what customers buy repeatedly (basics, favorites). Auto-suggests restock. "Time to refresh your white tee collection?"' },
+      { title: 'Trend Prediction Engine', desc: 'Analyze Pinterest, Instagram, fashion blogs. Forecast which styles will trend next quarter. Design faster than competitors.' }
+    ],
+    promote: [
+      { title: 'Office Style Influencers', desc: 'Partner with corporate lifestyle bloggers. "What I wear to work" content. Target professionals tired of fast fashion.' },
+      { title: 'Styling YouTube Series', desc: '"5 Ways to Wear This Blazer" tutorials. Show versatility of J.Crew pieces. Build YouTube channel as owned media.' },
+      { title: 'College Campus Pop-Ups', desc: 'Set up temporary stores at 50 top universities during back-to-school. Student discounts, photo booths. Capture Gen Z early.' },
+      { title: 'Alumni Brand Ambassadors', desc: 'Recruit graduates who loved J.Crew in college. Share "J.Crew through the years" stories. Nostalgia + aspirational content.' }
+    ]
+  },
+  {
+    name: 'Torrid',
+    industry: 'Plus-Size Fashion',
+    crisis: 'Sales down 10.8%. Store closures. Failed to differentiate from competitors. Plus-size market saturated. Inventory issues.',
+    supply: [
+      { title: 'Body Positivity Lingerie', desc: 'Expand intimate apparel line. Comfortable, sexy lingerie for all sizes. Higher margins than clothing. Partner with body-positive models.' },
+      { title: 'Athleisure & Activewear', desc: 'Plus-size yoga pants, sports bras, hoodies. Tap into fitness trend. "Torrid Active" line. Comfortable, stylish, functional.' },
+      { title: 'Occasion Wear Focus', desc: 'Wedding guest dresses, cocktail attire, formal wear. Hard to find in plus sizes elsewhere. Premium pricing, high demand.' },
+      { title: 'Subscription Box Service', desc: '$50/month. Stylist picks 5 items based on quiz. Keep what you love, return rest. Recurring revenue, discovery of new styles.' }
+    ],
+    amplify: [
+      { title: 'AI Size Inclusivity Checker', desc: 'Tool scans your closet (upload photos). Shows which Torrid items match existing wardrobe. "Shop by your style, not trends."' },
+      { title: 'Virtual Body Scanner', desc: 'Phone camera scans body for precise measurements. Recommends exact size per item. "No more guessing your size."' },
+      { title: 'Smart Inventory AI', desc: 'Predict which sizes sell fastest per location. Stock more 2X-3X in some stores, 4X-5X in others. Reduce out-of-stock, overstock.' },
+      { title: 'Fit Feedback Loop', desc: 'After purchase, ask "How did it fit?". AI learns which items run small/large. Improves size recommendations for future shoppers.' }
+    ],
+    promote: [
+      { title: 'Body Positive Influencers', desc: 'Partner with 200 plus-size creators. Authentic haul videos, styling tips. "Real bodies, real fashion." Community building.' },
+      { title: 'TikTok Body Confidence', desc: 'Daily affirmations, fashion tips, body positivity messages. Position Torrid as more than clothing—lifestyle brand.' },
+      { title: 'Reality Show Partnership', desc: 'Sponsor plus-size fashion competition show on YouTube/streaming. "Torrid\'s Next Top Model" for curves. Viral potential.' },
+      { title: 'Customer Spotlight Campaign', desc: 'Feature real customers on social media. "Meet Sarah, she rocks Torrid." User-generated content, authentic testimonials.' }
+    ]
+  },
+  {
+    name: 'QVC Group',
+    industry: 'TV Shopping',
+    crisis: 'TV shopping model obsolete. Younger audiences don\'t watch cable. E-commerce competition crushing margins. Declining viewership.',
+    supply: [
+      { title: 'Shoppable Streaming Pivot', desc: 'Launch QVC on TikTok Live, Instagram Live, YouTube Live. Live product demos, real-time purchases. Meet customers where they are.' },
+      { title: 'Influencer Product Lines', desc: 'Partner with creators to launch exclusive collections. "MrBeast\'s QVC Kitchen Gadgets". Tap influencer audiences.' },
+      { title: 'Flash Sale App', desc: 'Daily 1-hour flash sales on mobile app only. Push notifications. "Today: Dyson vacuum 40% off for 60 minutes." Create urgency.' },
+      { title: 'Niche Category Focus', desc: 'Dominate specific verticals: kitchen gadgets, beauty tools, fitness equipment. Become authority, not generic marketplace.' }
+    ],
+    amplify: [
+      { title: 'AI Product Recommendation', desc: 'Analyze viewing/purchase history. "Since you bought air fryer, you\'ll love this spiralizer." Cross-sell optimization.' },
+      { title: 'Virtual Product Demos', desc: 'AR app shows how products look in YOUR home. Point camera at kitchen, see blender on counter. Immersive shopping.' },
+      { title: 'Chatbot Shopping Assistant', desc: '24/7 AI helps find products, answers questions, processes orders. "Show me slow cookers under $100." Instant results.' },
+      { title: 'Predictive Inventory AI', desc: 'Forecast which products will sell during live shows. Optimize inventory levels per segment. Reduce unsold stock.' }
+    ],
+    promote: [
+      { title: 'TikTok Live Shopping', desc: 'Daily 2-hour live shows on TikTok. Young, energetic hosts. Shoppable links in real-time. Tap Gen Z audience.' },
+      { title: 'YouTube Product Reviews', desc: 'Partner with review channels (Unbox Therapy style). Independent reviews of QVC products. Build trust, credibility.' },
+      { title: 'Micro-Moment Marketing', desc: 'Short 15-second product demos on Instagram Reels. "This gadget will change your life." Quick, shareable, viral potential.' },
+      { title: 'Podcast Sponsorships', desc: 'Sponsor 100 lifestyle/home podcasts. Host reads + discount codes. Reach suburban moms (core QVC demographic).' }
+    ]
+  },
+  {
+    name: 'Claire\'s',
+    industry: 'Accessories Retail',
+    crisis: 'Mall closures devastating. Product safety scandals (lead, asbestos). Lost Gen Z to online competitors. Outdated business model.',
+    supply: [
+      { title: 'Pop-Up Ear Piercing Stations', desc: 'Set up temporary piercing kiosks at festivals, concerts, colleges. Mobile ear piercing truck. Go where customers are.' },
+      { title: 'TikTok Trend Jewelry', desc: 'Launch collections based on viral TikTok trends within 2 weeks. "Goblincore accessories", "Y2K revival jewelry". Fast fashion for accessories.' },
+      { title: 'Subscription Jewelry Box', desc: '$15/month. 3 trendy pieces curated by stylists. Keep, return, or buy at discount. Recurring revenue model.' },
+      { title: 'Claire\'s Beauty Line', desc: 'Expand into affordable makeup, nail polish, skincare. Target tweens/teens. Higher margins than jewelry.' }
+    ],
+    amplify: [
+      { title: 'AR Jewelry Try-On', desc: 'See earrings, necklaces, bracelets on YOUR face/body via phone camera. "Try before you buy" from home.' },
+      { title: 'Trend Forecasting AI', desc: 'Monitor TikTok, Instagram for emerging accessory trends. Auto-generate design briefs for manufacturers. Speed to market in 3 weeks.' },
+      { title: 'Personalization Engine', desc: 'Quiz: "What\'s your vibe?". AI curates accessories matching aesthetic (boho, edgy, preppy, etc.). Personalized shop page.' },
+      { title: 'Smart Safety Testing', desc: 'AI-powered quality control scans materials for toxins, lead, allergens. Prevent future scandals. Publish test results for transparency.' }
+    ],
+    promote: [
+      { title: 'Teen TikTok Influencers', desc: 'Partner with 500 Gen Z micro-creators. "Get ready with me" videos featuring Claire\'s jewelry. Authentic, relatable content.' },
+      { title: 'Back-to-School Campaigns', desc: 'Sponsor school supply haul videos. "Complete your look with Claire\'s accessories." Target students during peak shopping season.' },
+      { title: 'Piercing Party Experiences', desc: 'Host group piercing events. Bring 5 friends, get discount. Social experience drives traffic, word-of-mouth.' },
+      { title: 'Gaming/Anime Collabs', desc: 'License designs from popular games, anime (Pokemon, Sailor Moon). Collectible jewelry for fandoms. Built-in audiences.' }
+    ]
+  },
+  {
+    name: 'Volkswagen',
+    industry: 'Automotive',
+    crisis: 'EV strategy failures. Losing China market (world\'s largest). Software glitches in ID series. Can\'t compete with Tesla, BYD. Overcapacity.',
+    supply: [
+      { title: 'Budget EV Launch', desc: 'Develop $25K electric VW. Compete with BYD Seagull, Chevy Bolt. Mass market EV, not luxury. Volume over margin.' },
+      { title: 'Battery Leasing Program', desc: 'Sell EV without battery (cheaper upfront). Lease battery separately ($100/month). Lower entry barrier, recurring revenue.' },
+      { title: 'Used EV Marketplace', desc: 'Launch certified pre-owned EV platform. Guarantee battery health, provide warranty. Tap second-hand market.' },
+      { title: 'EV Subscription Service', desc: 'Pay $600/month, swap EVs every 6 months. Try ID.3, ID.4, ID.Buzz. "Drive all VWs" model. Lock in customers.' }
+    ],
+    amplify: [
+      { title: 'AI Driving Assistant', desc: 'Advanced driver-assist that learns YOUR driving habits. Adaptive cruise, lane-keep customized to style. Differentiation from Tesla.' },
+      { title: 'Predictive Maintenance AI', desc: 'Car warns before breakdowns. "Battery degradation detected, schedule service." Reduces downtime, improves reliability.' },
+      { title: 'Over-the-Air Updates', desc: 'Fix software bugs remotely. Add features via downloads. No dealer visits. Match Tesla\'s update speed.' },
+      { title: 'Energy Management AI', desc: 'Optimizes charging times based on electricity rates, driving schedule. "Charge at 2AM when rates are lowest." Save money.' }
+    ],
+    promote: [
+      { title: 'YouTube EV Education', desc: 'Series explaining EV benefits, charging, maintenance. "EV 101 with VW". Build trust, reduce purchase anxiety.' },
+      { title: 'Automotive YouTuber Reviews', desc: 'Send ID.4s to top car channels (Doug DeMuro, Throttle House). Independent reviews build credibility.' },
+      { title: 'EV Road Trip Influencers', desc: 'Sponsor creators doing cross-country EV road trips. "Can I drive coast-to-coast in VW ID.4?". Prove range anxiety is overblown.' },
+      { title: 'Sustainability Storytelling', desc: 'Document VW\'s carbon-neutral factories, recycling programs. "Behind the green scenes". Appeal to eco-conscious buyers.' }
+    ]
+  },
+  {
+    name: 'Porsche',
+    industry: 'Luxury Automotive',
+    crisis: 'China sales down 10%. Taycan EV not meeting expectations. Can\'t match Chinese EVs on price. Aging customer base.',
+    supply: [
+      { title: 'Entry-Level Electric Sports Car', desc: 'Launch $60K electric Boxster. Attract younger buyers to brand. Gateway to future 911 purchases.' },
+      { title: 'Driving Experience Subscriptions', desc: '$5K/year. Unlimited track days, driving schools, concierge service. Access over ownership for millennials.' },
+      { title: 'Certified Pre-Owned Expansion', desc: 'Aggressive CPO program. 7-year warranty, low APR. Make Porsche accessible to broader audience.' },
+      { title: 'Porsche Design Products', desc: 'Expand lifestyle brand. Watches, luggage, home goods. License brand to premium products. Tap brand equity.' }
+    ],
+    amplify: [
+      { title: 'AI Performance Tuning', desc: 'App adjusts suspension, steering, power based on driving style. "Sport mode customized to YOU." Personalized performance.' },
+      { title: 'Predictive Service Scheduling', desc: 'Car predicts when maintenance needed. Auto-books appointment. "Your 911 scheduled service for Friday 9AM." Seamless ownership.' },
+      { title: 'Virtual Configurator', desc: 'AR shows your custom Porsche in your driveway. Change colors, wheels, options in real-time. Emotional connection before purchase.' },
+      { title: 'Track Performance AI', desc: 'Analyze lap times, braking points, acceleration. AI coaching: "Brake 10m later into turn 3". Gamify track days.' }
+    ],
+    promote: [
+      { title: 'Automotive Journalist Partnerships', desc: 'Exclusive first drives for Top Gear, Car and Driver. Editorial coverage > paid ads. Enthusiast credibility.' },
+      { title: 'Motorsport Content Series', desc: 'YouTube docuseries following Porsche racing teams. "Road to Le Mans". Emotional storytelling, brand heritage.' },
+      { title: 'Luxury Lifestyle Influencers', desc: 'Partner with high-net-worth creators. Subtle Porsche in content (driveways, road trips). Aspirational positioning.' },
+      { title: 'Owner Community Platform', desc: 'Build app for Porsche owners. Plan drives together, share mods, exclusive events. Strengthen brand loyalty.' }
+    ]
+  },
+  {
+    name: 'Outback Steakhouse',
+    industry: 'Casual Dining',
+    crisis: 'Menu cuts to reduce costs. Price increases driving away value-seekers. Declining foot traffic. Can\'t compete with fast-casual.',
+    supply: [
+      { title: 'Meal Kit Delivery', desc: 'Ship Bloomin\' Onion kits, steak marinades, signature recipes. Cook Outback at home. Tap pandemic cooking trend.' },
+      { title: 'Ghost Kitchen Expansion', desc: 'Delivery-only locations in urban centers. Lower overhead, no dine-in space. Uber Eats, DoorDash exclusive menu items.' },
+      { title: 'Lunch Value Menu', desc: '$7.99 lunch specials. Soup + sandwich + drink. Drive weekday traffic (slowest daypart). Target office workers.' },
+      { title: 'Catering Services', desc: 'Corporate lunch catering, party platters. "Outback for your office." Higher margin, bulk orders.' }
+    ],
+    amplify: [
+      { title: 'AI Dynamic Pricing', desc: 'Adjust prices by daypart, day of week. Tuesday lunch cheaper than Saturday dinner. Maximize revenue per seat.' },
+      { title: 'Predictive Staffing', desc: 'AI forecasts traffic based on weather, events, holidays. Optimize labor costs. Right number of servers on duty.' },
+      { title: 'Smart Kitchen Management', desc: 'Monitor food waste, predict demand per dish. Auto-adjust ingredient orders. Reduce waste 20%, improve margins.' },
+      { title: 'Loyalty App Personalization', desc: 'AI tracks order history. Suggests "You love ribeye → Try our new ribeye special." Targeted offers increase visits.' }
+    ],
+    promote: [
+      { title: 'Food TikTok Creators', desc: 'Partner with food bloggers. "Outback Steakhouse mukbang", "Bloomin\' Onion challenge". Viral food content.' },
+      { title: 'Family Dining YouTube', desc: 'Sponsor family vloggers. "Date night at Outback", "Family dinner review". Reach suburban families.' },
+      { title: 'Sports Bar Positioning', desc: 'Promote bar area for game watching. Partner with sports influencers. "Best place to watch NFL on Sunday."' },
+      { title: 'Birthday Club Revival', desc: 'Free dessert on birthdays. Email/text reminders. Easy way to drive traffic, build database.' }
+    ]
+  },
+  {
+    name: 'Red Robin',
+    industry: 'Casual Dining',
+    crisis: '$13.2M net loss. Traffic declining. Failed to adapt to delivery era. Bottomless fries can\'t save them. Outdated concept.',
+    supply: [
+      { title: 'Premium Burger Line', desc: 'Upscale burgers ($18-25). Wagyu beef, truffle fries, craft toppings. "Red Robin Reserve". Compete with Five Guys, Shake Shack.' },
+      { title: 'Burger Meal Kits', desc: 'Ship signature burgers, buns, toppings. "Make Red Robin at home." Subscription option: 4 burgers/month delivered.' },
+      { title: 'Late-Night Menu', desc: 'Open until 2AM Fri/Sat. Target bar crowd, college students. Drunk food positioning. "Better than fast food drunk burgers."' },
+      { title: 'Kids Eat Free Expansion', desc: 'Every Tuesday, kids under 12 eat free. Drive family traffic on slow nights. Loss leader to fill seats.' }
+    ],
+    amplify: [
+      { title: 'AI Burger Builder', desc: 'App recommends custom burger based on taste preferences. "Adventurous eater? Try this combo." Upsell premium toppings.' },
+      { title: 'Smart Order Ahead', desc: 'AI predicts your usual order. "Order your regular?" One-tap reorder. Reduce friction, increase frequency.' },
+      { title: 'Delivery Optimization AI', desc: 'Partner with all apps (Uber, DoorDash, Grubhub). AI routes orders to closest courier. Faster delivery, hotter food.' },
+      { title: 'Kitchen Automation', desc: 'Install automated fryers for bottomless fries. Consistent quality, reduce labor. Free up staff for customer service.' }
+    ],
+    promote: [
+      { title: 'Food Challenge TikTok', desc: '"Eat 5 burgers in 30 min, win free burgers for a year" challenges. User-generated content goldmine.' },
+      { title: 'Burger Influencer Network', desc: 'Partner with food reviewers, "burger experts". "Best burgers in America" rankings. Aim for top 10 spots.' },
+      { title: 'College Campus Deals', desc: 'Student discount program. "Show ID, get 25% off." Target young audience near universities.' },
+      { title: 'Sports Sponsorships', desc: 'Local high school, college teams. "Powered by Red Robin". Community connection, family traffic.' }
+    ]
+  },
+  {
+    name: 'IHOP',
+    industry: 'Breakfast Restaurant',
+    crisis: 'Dropping sales. Marketing missteps (IHOb burger stunt flopped). Can\'t compete with brunch trend. Aging customer base.',
+    supply: [
+      { title: 'All-Day Breakfast Delivery', desc: 'Pancakes delivered 24/7. "Breakfast at midnight." Tap late-night cravings. Premium pricing for convenience.' },
+      { title: 'Pancake Mix Retail Line', desc: 'Sell signature pancake mixes in grocery stores. Royalties on every box. Brand extension, passive revenue.' },
+      { title: 'Brunch Cocktails', desc: 'Mimosa bar, boozy coffee drinks. "$5 bottomless mimosas Sat/Sun 10AM-2PM." Attract millennial brunch crowd.' },
+      { title: 'Grab-and-Go Breakfast', desc: 'Quick-service area for office workers. Pre-made breakfast sandwiches, coffee, pastries. In-and-out in 3 minutes.' }
+    ],
+    amplify: [
+      { title: 'AI Menu Optimization', desc: 'Analyze which items sell best by location, time, season. Tailor menu per restaurant. Reduce waste, increase sales.' },
+      { title: 'Smart Table Management', desc: 'Predict wait times accurately. Text customers when table ready. Reduce walkouts, improve experience.' },
+      { title: 'Personalized Loyalty Offers', desc: 'AI tracks favorite dishes. Send "Your favorite Rooty Tooty 20% off today." Targeted promotions drive visits.' },
+      { title: 'Virtual Waitlist', desc: 'Check in via app from car. AI estimates wait time. Get notified to come in. No standing in lobby.' }
+    ],
+    promote: [
+      { title: 'Brunch Influencer Partnerships', desc: 'Partner with lifestyle bloggers. "Best brunch spots" features. Target Instagram-loving brunch crowd.' },
+      { title: 'TikTok Pancake Art', desc: 'Weekly challenges: Create art with pancakes. Best videos win IHOP gift cards. Viral potential, user-generated content.' },
+      { title: 'Nostalgia Marketing', desc: '"Remember Saturday mornings at IHOP as a kid?" campaigns. Emotional connection, family tradition positioning.' },
+      { title: 'Local Radio Sponsorships', desc: 'Morning radio shows in every market. "This traffic report brought to you by IHOP." Drive awareness, frequency.' }
+    ]
+  },
+  {
+    name: 'Spirit Airlines',
+    industry: 'Budget Airline',
+    crisis: '$246M quarterly loss. Bankruptcy filing. Failed JetBlue merger. Ultra-low-cost model broken. Rising costs, price competition.',
+    supply: [
+      { title: 'Premium Economy Tier', desc: 'Introduce middle tier between basic and business. More legroom, free bag, priority boarding. Capture budget-conscious business travelers.' },
+      { title: 'Vacation Package Bundles', desc: 'Flight + hotel + car deals. Partner with resorts, rental companies. One-stop vacation shopping, higher revenue per booking.' },
+      { title: 'Cargo Services Expansion', desc: 'Use empty cargo space for e-commerce deliveries. Partner with Amazon, Shopify sellers. Diversify revenue beyond passengers.' },
+      { title: 'Charter Flight Services', desc: 'Offer private group charters for corporations, sports teams. Higher margins than economy seats. Utilize off-peak aircraft.' }
+    ],
+    amplify: [
+      { title: 'AI Dynamic Pricing', desc: 'Real-time fare adjustments based on demand, competition, fuel costs. Maximize revenue per seat. Surge pricing like Uber.' },
+      { title: 'Predictive Maintenance', desc: 'AI predicts mechanical issues before failures. Reduces cancellations, delays. Improves reliability reputation.' },
+      { title: 'Fuel Optimization AI', desc: 'Calculate most efficient flight paths, speeds, altitudes. Save 5% fuel costs. Biggest expense line item.' },
+      { title: 'Chatbot Customer Service', desc: '24/7 AI handles rebookings, refunds, questions. Reduces call center costs. Instant resolution improves satisfaction.' }
+    ],
+    promote: [
+      { title: 'Travel TikTok Creators', desc: 'Partner with budget travel influencers. "How I flew to Vegas for $39" videos. Normalize ultra-low-cost flying.' },
+      { title: 'Spring Break Campaigns', desc: 'Target college students with cheap Florida, Mexico flights. Social media blitz Jan-Feb. Capture young traveler segment.' },
+      { title: 'Loyalty Program Overhaul', desc: 'Free flight after 10 bookings (vs. points). Simple, transparent. "Fly 10 times, 11th free." Easy to understand.' },
+      { title: 'Route Announcement Events', desc: 'Hype new routes with inaugural flight giveaways. Local news coverage, social buzz. "Spirit now flies to Iceland!"' }
+    ]
+  },
+  {
+    name: 'iRobot (Roomba)',
+    industry: 'Consumer Robotics',
+    crisis: 'Chapter 11 bankruptcy. Amazon acquisition blocked by FTC. Chinese competition (Roborock, Ecovacs) cheaper, better. Lost innovation lead.',
+    supply: [
+      { title: 'Budget Roomba Line', desc: 'Launch $150 basic model. Compete with Chinese brands on price. "Entry-level robot vacuum." Capture price-sensitive buyers.' },
+      { title: 'Roomba-as-a-Service', desc: '$30/month subscription. Includes device, maintenance, upgrades. Lower upfront cost. Recurring revenue model.' },
+      { title: 'Commercial Cleaning Robots', desc: 'Sell to offices, hotels, hospitals. Larger units, industrial strength. B2B market, higher margins.' },
+      { title: 'Smart Home Integration', desc: 'Partner with Google Home, Alexa for seamless integration. "Alexa, tell Roomba to clean kitchen." Ecosystem lock-in.' }
+    ],
+    amplify: [
+      { title: 'AI Room Mapping', desc: 'Advanced mapping learns home layout. Avoids obstacles, cleans efficiently. "Your Roomba knows your home better than you."' },
+      { title: 'Predictive Maintenance Alerts', desc: 'AI detects when brushes, filters need replacement. Auto-orders parts. Subscription revenue, better performance.' },
+      { title: 'Pet Detection AI', desc: 'Recognizes pets, avoids "accidents." Computer vision spots poop, alerts owner. Prevents messy disasters.' },
+      { title: 'Multi-Floor Intelligence', desc: 'Remembers multiple floor plans. Auto-adjusts cleaning patterns per floor. No manual configuration.' }
+    ],
+    promote: [
+      { title: 'Pet Owner TikTok', desc: 'Partner with pet influencers. "My dog rides the Roomba" videos. Viral pet content drives awareness.' },
+      { title: 'YouTube Cleaning Channels', desc: 'Sponsor home organization, cleaning channels. Product reviews, demos. "Life-changing cleaning gadgets."' },
+      { title: 'Smart Home Enthusiasts', desc: 'Tech YouTubers review smart home setups. Feature Roomba as essential component. Ecosystem play.' },
+      { title: 'B2B Case Studies', desc: 'Document hotel, office cleaning success stories. "How Marriott saves $50K/year with Roomba." Credibility for commercial sales.' }
+    ]
+  },
+  {
+    name: 'Regal Cinemas',
+    industry: 'Movie Theaters',
+    crisis: 'Admission down 65% since 2019. Streaming killed theaters. Closures accelerating. Younger audiences stay home. $3B debt.',
+    supply: [
+      { title: 'Premium Experience Theaters', desc: 'Convert to luxury: reclining seats, table service, alcohol. Charge $25+ tickets. Experience over transaction.' },
+      { title: 'Private Theater Rentals', desc: 'Rent entire theater for $200. Birthday parties, corporate events, gaming sessions. Utilize empty daytime slots.' },
+      { title: 'Gaming Arena Conversion', desc: 'Turn screens into esports arenas. Live tournaments, gaming parties. "Bring your console, play on IMAX screen."' },
+      { title: 'Live Event Streaming', desc: 'Concerts, sports, awards shows streamed live. Communal viewing experience. Partner with Netflix, Apple TV for premieres.' }
+    ],
+    amplify: [
+      { title: 'AI Showtime Optimization', desc: 'Predict which movies will sell out. Dynamically add/remove showtimes. Maximize per-screen revenue.' },
+      { title: 'Personalized Movie Recommendations', desc: 'App suggests films based on viewing history. "You loved Top Gun → See Mission Impossible." Drive ticket sales.' },
+      { title: 'Dynamic Pricing', desc: 'Matinees cheaper, weekend evenings premium. AI adjusts prices by demand. Revenue optimization like airlines.' },
+      { title: 'Smart Concession Upsells', desc: 'Kiosk suggests combos based on movie genre. "Watching horror? Try our Monster combo." Increase spend per customer.' }
+    ],
+    promote: [
+      { title: 'Movie TikTok Influencers', desc: 'Partner with film critics, reviewers. Early screenings, exclusive content. "See it on the big screen" messaging.' },
+      { title: 'Nostalgia Screenings', desc: 'Classic movies monthly. "80s night", "Disney classics". Social media buzz, ticket giveaways. Attract older demographics.' },
+      { title: 'Film Festival Partnerships', desc: 'Host indie film festivals, Q&As with directors. Position as cultural hub, not just blockbuster venue.' },
+      { title: 'Student Discount Program', desc: 'Show ID, get 50% off Tue-Thu. Fill weekday seats. Build lifelong moviegoer habit.' }
+    ]
+  },
+  {
+    name: 'REI',
+    industry: 'Outdoor Retail',
+    crisis: 'Closing Experiences business unit. Layoffs. Can\'t compete with online outdoor retailers. Co-op model not enough. Declining membership.',
+    supply: [
+      { title: 'Used Gear Marketplace', desc: 'Launch peer-to-peer platform for selling used camping, hiking gear. REI takes 15% commission. Sustainable, circular economy.' },
+      { title: 'Gear Rental Expansion', desc: 'Rent tents, kayaks, bikes by day/week. "Try before you buy." Lower barrier to trying outdoor activities.' },
+      { title: 'Outdoor Education Classes', desc: 'Charge for classes: backpacking basics, kayaking, rock climbing. $50-200 per class. Build community, sell gear.' },
+      { title: 'Local Guide Services', desc: 'Partner with local guides for hiking, climbing trips. REI curates, takes commission. One-stop outdoor adventure booking.' }
+    ],
+    amplify: [
+      { title: 'AI Gear Recommendations', desc: 'Quiz: "What outdoor activity?", "Experience level?". AI suggests perfect starter kit. Reduces overwhelm for beginners.' },
+      { title: 'Virtual Trail Previews', desc: 'AR app shows trail conditions, difficulty, views. "See before you hike." Helps plan trips, drives gear purchases.' },
+      { title: 'Smart Inventory Management', desc: 'Predict seasonal demand per location. Stock more snowshoes in Colorado winter, kayaks in Seattle summer. Reduce overstock.' },
+      { title: 'Membership Personalization', desc: 'AI analyzes purchase history. Sends targeted dividends, exclusive sales on relevant gear. "Your camping gear sale is here."' }
+    ],
+    promote: [
+      { title: 'Outdoor YouTuber Partnerships', desc: 'Sponsor hiking, camping, adventure channels. Gear reviews, trail guides. "Equipped by REI." Enthusiast credibility.' },
+      { title: 'Instagram Adventure Series', desc: 'User-generated content campaign. "#OptOutside adventures". Repost best photos. Community building, aspirational content.' },
+      { title: 'Podcast Sponsorships', desc: 'Outdoor, adventure, sustainability podcasts. "This episode brought to you by REI." Target aligned audiences.' },
+      { title: 'National Parks Partnerships', desc: 'Official gear provider for parks. Co-branded campaigns. "Protect public lands, shop REI." Mission-driven marketing.' }
+    ]
+  },
+  {
+    name: 'Party City',
+    industry: 'Party Supplies',
+    crisis: 'Closing all 850 stores. Amazon killed party supply retail. Consumers buy online, not in-store. Balloon helium shortage. $1.7B debt.',
+    supply: [
+      { title: 'Online-Only Pivot', desc: 'Close stores, go 100% e-commerce. Lower overhead. Focus on unique party themes Amazon doesn\'t stock.' },
+      { title: 'Custom Party Kits', desc: 'Curated theme boxes: "Dinosaur Birthday", "Bachelorette Party". Everything needed in one shipment. Convenience premium.' },
+      { title: 'Party Planning Service', desc: 'Hire virtual party planners. Video consultation, custom packages. $50-500 per event. High-margin service layer.' },
+      { title: 'Subscription Party Box', desc: '$30/month. Monthly celebration supplies (birthdays, holidays). "Never forget a celebration." Recurring revenue.' }
+    ],
+    amplify: [
+      { title: 'AI Party Planner', desc: 'Quiz: age, interests, budget, guest count. AI generates complete party plan with product recommendations. One-click checkout.' },
+      { title: 'Virtual Party Designer', desc: 'Upload room photo. AR shows how decorations will look. "See before you buy." Reduces returns, increases confidence.' },
+      { title: 'Smart Inventory Prediction', desc: 'Forecast demand for seasonal items (Halloween, New Years). Reduce overstock post-holiday. Maximize seasonal spikes.' },
+      { title: 'Chatbot Event Assistant', desc: '24/7 AI helps plan parties, answer product questions. "I need 50-person outdoor birthday setup." Instant recommendations.' }
+    ],
+    promote: [
+      { title: 'Party Planning TikTok', desc: 'Partner with event planners, DIY creators. "How to throw epic party on budget." Product placements in videos.' },
+      { title: 'Pinterest Domination', desc: 'Create 1000s of party idea pins. "Birthday party themes", "Baby shower ideas". Drive traffic from Pinterest to site.' },
+      { title: 'Mom Blogger Partnerships', desc: 'Sponsor parenting blogs, YouTube channels. "My daughter\'s birthday party haul from Party City." Authentic reviews.' },
+      { title: 'Seasonal Campaign Blitz', desc: 'Heavy marketing 4 weeks before major holidays. "Halloween HQ", "Christmas party central". Own seasonal moments.' }
+    ]
+  }
+];
+
+// Load first brand on page load
+window.addEventListener('DOMContentLoaded', () => {
+  loadBrand(0);
+});
+
+function loadBrand(index, element) {
+  // Update active state
+  if (element) {
+    document.querySelectorAll('.brand-item').forEach(item => {
+      item.classList.remove('active');
+    });
+    element.classList.add('active');
+  }
+  
+  const brand = brands[index];
+  
+  const html = `
+    <h2 class="stage-header">${brand.name}</h2>
+    
+    <div class="brand-overview">
+      <div class="overview-title">🔻 Current Crisis</div>
+      <div class="overview-text">${brand.crisis}</div>
+    </div>
+    
+    <!-- SUPPLY (GOLD) -->
+    <div class="sapit-section">
+      <div class="section-header">
+        <div class="section-icon gold">S</div>
+        <div class="section-title gold">SUPPLY: Optimize Product Access</div>
+      </div>
+      ${brand.supply.map(rec => `
+        <div class="recommendation-card gold">
+          <div class="rec-title">💰 ${rec.title}</div>
+          <div class="rec-description">${rec.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+    
+    <!-- AMPLIFY (SILVER) -->
+    <div class="sapit-section">
+      <div class="section-header">
+        <div class="section-icon silver">A</div>
+        <div class="section-title silver">AMPLIFY: Leverage AI Tools</div>
+      </div>
+      ${brand.amplify.map(rec => `
+        <div class="recommendation-card silver">
+          <div class="rec-title">🤖 ${rec.title}</div>
+          <div class="rec-description">${rec.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+    
+    <!-- PROMOTE (BRONZE) -->
+    <div class="sapit-section">
+      <div class="section-header">
+        <div class="section-icon bronze">P</div>
+        <div class="section-title bronze">PROMOTE: Content Creator Strategy</div>
+      </div>
+      ${brand.promote.map(rec => `
+        <div class="recommendation-card bronze">
+          <div class="rec-title">📢 ${rec.title}</div>
+          <div class="rec-description">${rec.desc}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  
+  document.getElementById('mainStage').innerHTML = html;
+  
+  // Scroll to top
+  document.getElementById('mainStage').scrollTop = 0;
+}
+</script>
+
+</body>
+</html>
